@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+        .b{
+            text-transform:uppercase;
+            background-color:darkolivegreen;
+            border-radius: 10%;
+        } 
+        .d1{
+            border:2px solid green;
+            height:40px;
+            width:100px;
+            margin:2px;
+            background-color:yellow;
+        }
+        </style>
+    </head>
+        <body >
+            enter which you want to add or remove<input type="text" id="t1" value="new data"><br><br>
+            <button id="b1" class="b">add box   </button>
+            <button id="b2" class="b">remove box</button>
+            <button id="b3" class="b">change style</button>
+            <br><br>
+            <div id="main">
+            <div class="d1">1</div>
+            <div class="d1">2</div>
+            <div class="d1">3</div>
+            </div>
+            <script>
+                function add(){
+                    let newDiv = document.createElement("div");
+                    newDiv.className="d1";
+                    let len=main.childElementCount+1;
+                    newDiv.textContent=len + " "+t1.value;
+                    main.appendChild(newDiv);
+                }
+                function remove(){
+                    let last=main.lastElementChild;
+                    last.remove();
+                    /*this also main.removeChild(last);*/
+                } 
+                let d1=document.getElementsByClassName("d1");
+                let t1=document.getElementById("t1");
+                let main=document.getElementById("main");
+                let b1=document.getElementById("b1");
+                let b2=document.getElementById("b2");
+                let b3=document.getElementById("b3");
+                b1.addEventListener("click",add);
+                b2.addEventListener("click",remove);
+                b3.addEventListener("click",()=>{
+                    for(i=0;i<main.children.length;i++){
+                    main.children[i].style.backgroundColor = "pink";
+                    main.children[i].style.border="2px solid black";
+                }
+                });
+            
+            </script>
+        </body>
+</html>
